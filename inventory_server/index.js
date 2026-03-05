@@ -184,6 +184,29 @@ app.get("/users/check-email/:email", async (req, res) => {
 
 });
 
+app.patch("/users/admin/:id", async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+
+    const result = await userCollection.updateOne(
+      { _id: new ObjectId(id) },
+      {
+        $set: {
+          role: "admin"
+        }
+      }
+    );
+
+    res.send(result);
+
+  } catch (error) {
+    res.status(500).send({ message: error.message });
+  }
+
+});
+
 // this user crate only for admin [ never use others]
 app.post("/users", upload.single("photo"), async (req, res) => {
   try {
