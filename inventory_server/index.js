@@ -1832,6 +1832,30 @@ app.post("/assets/return", async (req, res) => {
   }
 });
 
+app.get("/assets/return", async (req, res) => {
+  try {
+
+    const result = await assetReturnsCollection.find().toArray();
+
+    res.send({
+      success: true,
+      data: result
+    });
+
+  } catch (err) {
+
+    console.error("RETURN FETCH ERROR:", err);
+
+    res.status(500).send({
+      success: false,
+      message: "Failed to fetch asset"
+    });
+
+  }
+});
+
+
+
 // GET used assets (approved)
 app.get("/assets-request/approved-used", async (req, res) => {
   try {

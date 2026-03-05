@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { FaEye, FaSearch, FaTrash, FaUserCog, FaUsers } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { FaEye, FaPlus, FaSearch, FaTrash, FaUserCog, FaUsers } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import useAxiosPublic from "../../../../hooks/useAxiosPublic";
 
@@ -126,6 +126,8 @@ const UserList = () => {
             />
           </div>
 
+          
+
           <div className="stats shadow">
             <div className="stat">
               <div className="stat-title">Total Users</div>
@@ -145,6 +147,8 @@ const UserList = () => {
               <th>Email</th>
               <th className="text-center">Assets</th>
               <th className="text-center">Role</th>
+              
+              <th className="text-center">Add Assets</th>
               <th className="text-center">Action</th>
             </tr>
           </thead>
@@ -180,6 +184,16 @@ const UserList = () => {
                   )}
                 </td>
 
+
+
+                <td className="text-center">
+  <Link
+    to="/dashboard/assetsRequestHandle"
+    className="btn btn-xs btn-primary"
+  >
+    <FaPlus /> Add Assets
+  </Link>
+</td>
                 <td className="text-center">
                   <button
                     onClick={() => handleDeleteUser(user)}
@@ -188,6 +202,8 @@ const UserList = () => {
                     <FaTrash />
                   </button>
                 </td>
+
+
               </tr>
             ))}
           </tbody>
